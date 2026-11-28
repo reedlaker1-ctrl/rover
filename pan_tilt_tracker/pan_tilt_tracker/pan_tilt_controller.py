@@ -48,7 +48,7 @@ class PanTiltController(Node):
         #           (read kp_pan, kp_tilt with get_parameter(...).value)
         # TODO: clamp self.pan and self.tilt to their limits
         target_age_s = (self.get_clock().now() - self.last_target_time).nanoseconds / 1e9 if self.last_target_time is not None else None
-        if self.found and target_age_s is not None:
+        if self.found and target_age_s is not None and target_age_s < self.get_parameter('target_timeout').value:
             self.pan = self.pan + self.get_parameter('kp_pan').value * self.target.x * self.dt
             self.tilt = self.tilt + self.get_parameter('kp_tilt').value * self.target.y * self.dt
         if self.pan > self.get_parameter('pan_limit').value:
