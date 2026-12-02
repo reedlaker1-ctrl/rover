@@ -8,3 +8,4 @@
 | Nov 28 | 0.5 | Update reference graph on README, update README with new topic, fix the tracker_found for when it becomes stale. |
 | Nov 29 | 2.0 | Learn more about operating systems and get Linux set up to be able to do eventual hardware trials. Get ready to be able to SSH into machine remotely when needed |
 | Nov 30 | 0.5 | Getting trial video ready, building the script to interpret the video. |
+| Dec 02 | 0.5 | Building the script that finds and makes a coordinate to interpret the video. |

@@ -12,11 +12,15 @@ while True:
         cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
         continue
     h, w = frame.shape[:2]
-    
-    # TODO: convert frame to HSV (cv2.cvtColor, COLOR_BGR2HSV)
-    # TODO: mask = cv2.inRange(hsv, LOWER, UPPER)
-    # TODO: contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    # TODO: pick the largest contour by cv2.contourArea; if none or area < MIN_AREA, found = False
+
+    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+    mask = cv2.inRange(hsv, LOWER, UPPER)
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    found = False
+    biggest = max(contours, key=cv2.contourArea) if contours else None
+    if biggest is not None and cv2.contourArea(biggest) >= MIN_AREA:
+        found = True
+
     # TODO: center (cx, cy) from cv2.moments: cx = m10/m00, cy = m01/m00
     # TODO: compute normalized x, y (equations below)
 
