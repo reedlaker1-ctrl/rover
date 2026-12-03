@@ -1,0 +1,11 @@
+virtual_camera:
+  ros__parameters:
+    fps: 30.0
+    min_area: 200
+    hsv_lower: [5, 150, 150]
+    hsv_upper: [20, 255, 255]
+    view_width: 640
+    view_height: 480
+    half_fov: 0.5
+    show: true
+    # video_path and record_path are set by the launch file
