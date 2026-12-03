@@ -1,0 +1,27 @@
+fake_target:
+  ros__parameters:
+    amplitude: 0.8
+    frequency: 0.2
+    half_fov: 0.5
+
+pan_tilt_controller:
+  ros__parameters:
+    kp_pan: 1.0
+    kp_tilt: 1.0
+    pan_limit: 3.14
+    tilt_limit: 1.57
+    target_timeout: 0.5
+
+servo_sim:
+  ros__parameters:
+    pan_limit: 1.57
+    tilt_limit: 0.79
+    max_rate: 2.0
+
+tracker_node:
+  ros__parameters:
+    fps: 30
+    min_area: 200
+    hsv_lower: [5, 150, 150]
+    hsv_upper: [20, 255, 255]
+    video_path: ''
